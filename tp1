@@ -1,0 +1,36 @@
+def cargar_matriz(mat, n, m,):
+    # n = cantidad de filas, m = cantidad de columnas
+    for i in range(n):
+        for j in range(m):
+            print("Ingrese el elemento", i+1, j+1, "de la matriz:")
+            mat[i][j] = int(input())
+def suma(matriz):
+  n= len(matriz)
+  principal=0
+  for i in range(n):
+    principal+= matriz[i][i]
+  return(principal)
+print("ingresa las dimensiones de la matriz:")  
+n=int(input("ingrese la cantidad de filas "))
+m=int(input("ingrese la cantidad de columnas"))
+
+matriz=[[0 for i in range(m)]for j in range(n)]
+vector=[]
+cargar_matriz(matriz,n,m)
+sumadiagonales= suma(matriz)
+import math
+
+for i in range(n):
+   for j in range(m):
+      factorial= math.factorial(matriz[i][j])
+      if factorial >= sumadiagonales:
+         vector.append(matriz[i][j])
+vector_sinrepetido= list(set(vector))
+vector_ordenado= sorted(vector_sinrepetido)
+print("esta es la matriz")
+for fila in matriz:
+   print(fila)
+print(f"la suma de sus diagonales es {sumadiagonales}")
+print(f"el vector con los numeros los cuales sus factoriales son ,mayora la suma de diagonales:{vector}")
+print(f"el vector sin repetidos{vector_sinrepetido}")
+print(f"el vector ordenado{vector_ordenado}")
